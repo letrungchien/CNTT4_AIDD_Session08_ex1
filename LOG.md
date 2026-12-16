@@ -52,10 +52,10 @@ Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc 
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: docs/specs/task-search-filter.md
+- `node check.mjs spec todo-api/docs/specs/task-search-filter.md` lần đầu (bản agent viết): Kết quả: 5/7 mục đạt. Chưa đạt "mỗi tiêu chí có lệnh và kết quả mong đợi" (tiêu chí 5, 6, 8, 10 ghi "cả danh sách", "không có việc nào", "các việc có hạn trong tuần", "báo lỗi") và "có tiêu chí cho đầu vào sai (mã 400 và mã lỗi)".
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): nhờ agent sửa. Mỗi tiêu chí ghi đúng số việc (#n), mảng rỗng `[]` hoặc HTTP 400 `INVALID_QUERY`; thêm mục "Tham số mới của GET /tasks"; thêm tiêu chí: `q` chỉ có dấu cách, `assignee_id` không có trong nhóm, chỉ một mốc hạn, việc của Nam trong tuần họp, gõ nhầm `assignee`, `assignee_id=abc`, ngày 2026-02-30, mốc đầu sau mốc cuối, `done=maybe` giữ như cũ, không gửi tham số; tiêu chí `npm run check` ghi rõ `Kiểm tên: 0 lỗi.`, `# fail 0` và `git status --short data/` không in gì; thêm Ngoài phạm vi, Ràng buộc, Các cách đã cân nhắc. Kết quả mong đợi của từng tiêu chí đã đối chiếu bằng tay với `data/tasks.json` (6 việc) và bằng một script mô phỏng đặt ngoài repo; các tiêu chí 21, 22, 23 chạy được ngay trên mã hiện có: `node scripts/try-request.js GET "/tasks?done=maybe"` → HTTP 400 `INVALID_QUERY`, `npm run check` → `Kiểm tên: 0 lỗi.`, `# pass 6`, `# fail 0`.
+- `node check.mjs spec todo-api/docs/specs/task-search-filter.md` sau khi sửa: Kết quả: 7/7 mục đạt (23 tiêu chí, đủ 7 loại trường hợp biên).
 
 ## 4. Lập plan
 
