@@ -86,13 +86,13 @@ Expected: `HTTP 200`, đúng việc #1, #5
 Run: `node scripts/try-request.js GET "/tasks?q=ĐĂNG NHẬP"`
 Expected: `HTTP 200`, đúng việc #1, #5
 
-Run: `node scripts/try-request.js GET "/tasks?q=  dang   nhap "`
+Run: `node scripts/try-request.js GET "/tasks?q=%20%20dang%20%20%20nhap%20"`
 Expected: `HTTP 200`, đúng việc #1, #5
 
 Run: `node scripts/try-request.js GET "/tasks?q="`
 Expected: `HTTP 200`, đủ 6 việc #1 đến #6
 
-Run: `node scripts/try-request.js GET "/tasks?q=   "`
+Run: `node scripts/try-request.js GET "/tasks?q=%20%20%20"`
 Expected: `HTTP 200`, đủ 6 việc #1 đến #6
 
 Run: `node scripts/try-request.js GET "/tasks?q=xyz"`
@@ -109,7 +109,7 @@ Expected: `HTTP 200`, đúng việc #5
 - Modify: `src/routes/tasks.js`
 
 **Interfaces:**
-- Consumes: kiểm tên tham số và lọc `q` trong `handleListTasks` (Task 2, Task 3).
+- Consumes: kiểm tên tham số trong `handleListTasks` (Task 2).
 - Produces: `GET /tasks?assignee_id=N` trả việc có `assignee_id === N`; giá trị không phải số nguyên dương (đọc bằng `parseId`) hoặc rỗng trả 400 `INVALID_QUERY`.
 
 - [ ] **Step 1: Trong `handleListTasks`, đọc `assignee_id` bằng `parseId`; `null` thì 400 `INVALID_QUERY`; còn lại lọc theo số**
@@ -122,6 +122,9 @@ Run: `node scripts/try-request.js GET "/tasks?assignee_id=9"`
 Expected: `HTTP 200`, mảng rỗng `[]`
 
 Run: `node scripts/try-request.js GET "/tasks?assignee_id=abc"`
+Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
+
+Run: `node scripts/try-request.js GET "/tasks?assignee_id="`
 Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
 
 Run: `node scripts/try-request.js GET "/tasks?assignee_id=2&done=false"`
@@ -158,6 +161,9 @@ Run: `node scripts/try-request.js GET "/tasks?due_from=2026-02-30"`
 Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
 
 Run: `node scripts/try-request.js GET "/tasks?due_from=2026-12-20&due_to=2026-12-14"`
+Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
+
+Run: `node scripts/try-request.js GET "/tasks?due_to="`
 Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
 
 - [ ] **Step 4: Dừng để đọc diff** (không commit)

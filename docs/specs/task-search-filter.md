@@ -18,9 +18,9 @@ Chạy ở thư mục repo, dữ liệu là `data/tasks.json` hiện có (việc
 1. Tìm một phần tên có dấu: `node scripts/try-request.js GET "/tasks?q=báo cáo"` → HTTP 200, đúng việc #3.
 2. Tìm gõ không dấu: `node scripts/try-request.js GET "/tasks?q=dang nhap"` → HTTP 200, đúng việc #1, #5.
 3. Tìm chữ hoa (Caps Lock): `node scripts/try-request.js GET "/tasks?q=ĐĂNG NHẬP"` → HTTP 200, đúng việc #1, #5.
-4. Thừa khoảng trắng ở đầu, cuối và giữa: `node scripts/try-request.js GET "/tasks?q=  dang   nhap "` → HTTP 200, đúng việc #1, #5.
+4. Thừa khoảng trắng ở đầu, cuối và giữa: `node scripts/try-request.js GET "/tasks?q=%20%20dang%20%20%20nhap%20"` (dấu cách viết `%20`: dấu cách thật ở cuối địa chỉ bị `URL` cắt mất) → HTTP 200, đúng việc #1, #5.
 5. Tham số `q` rỗng: `node scripts/try-request.js GET "/tasks?q="` → HTTP 200, đủ 6 việc #1, #2, #3, #4, #5, #6 như không tìm.
-6. Tham số `q` chỉ có dấu cách: `node scripts/try-request.js GET "/tasks?q=   "` → HTTP 200, đủ 6 việc #1 đến #6.
+6. Tham số `q` chỉ có dấu cách: `node scripts/try-request.js GET "/tasks?q=%20%20%20"` (ba dấu cách viết `%20`; gõ `q=   ` thì `URL` cắt thành `q=`, trùng tiêu chí 5) → HTTP 200, đủ 6 việc #1 đến #6.
 7. Không có kết quả: `node scripts/try-request.js GET "/tasks?q=xyz"` → HTTP 200, mảng rỗng `[]`.
 8. Lọc theo người phụ trách: `node scripts/try-request.js GET "/tasks?assignee_id=3"` → HTTP 200, đúng việc #1, #5.
 9. Người phụ trách không có trong nhóm: `node scripts/try-request.js GET "/tasks?assignee_id=9"` → HTTP 200, mảng rỗng `[]`.
@@ -35,9 +35,11 @@ Chạy ở thư mục repo, dữ liệu là `data/tasks.json` hiện có (việc
 18. `assignee_id` không phải số nguyên dương: `node scripts/try-request.js GET "/tasks?assignee_id=abc"` → HTTP 400, mã lỗi `INVALID_QUERY`.
 19. Ngày không có thật: `node scripts/try-request.js GET "/tasks?due_from=2026-02-30"` → HTTP 400, mã lỗi `INVALID_QUERY`.
 20. Mốc đầu sau mốc cuối: `node scripts/try-request.js GET "/tasks?due_from=2026-12-20&due_to=2026-12-14"` → HTTP 400, mã lỗi `INVALID_QUERY`.
-21. Phần cũ của `done` không đổi: `node scripts/try-request.js GET "/tasks?done=maybe"` → HTTP 400, mã lỗi `INVALID_QUERY`.
-22. Không gửi tham số: `node scripts/try-request.js GET /tasks` → HTTP 200, đủ 6 việc #1 đến #6 theo số việc, như hiện nay.
-23. Không ảnh hưởng phần cũ: `npm run check` → in `Kiểm tên: 0 lỗi.`, test qua hết (`# fail 0`); `git status --short data/` không in gì.
+21. `assignee_id` rỗng: `node scripts/try-request.js GET "/tasks?assignee_id="` → HTTP 400, mã lỗi `INVALID_QUERY`.
+22. Ngày rỗng: `node scripts/try-request.js GET "/tasks?due_to="` → HTTP 400, mã lỗi `INVALID_QUERY`.
+23. Phần cũ của `done` không đổi: `node scripts/try-request.js GET "/tasks?done=maybe"` → HTTP 400, mã lỗi `INVALID_QUERY`.
+24. Không gửi tham số: `node scripts/try-request.js GET /tasks` → HTTP 200, đủ 6 việc #1 đến #6 theo số việc, như hiện nay.
+25. Không ảnh hưởng phần cũ: `npm run check` → in `Kiểm tên: 0 lỗi.`, test qua hết (`# fail 0`); `git status --short data/` không in gì.
 
 ## Ngoài phạm vi
 - Tìm theo tên người phụ trách (lời chị Linh: để lần sau).

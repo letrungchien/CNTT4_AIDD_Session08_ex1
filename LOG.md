@@ -63,6 +63,12 @@ Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc 
 - `node check.mjs plan todo-api/docs/plans/task-search-filter.md todo-api/docs/specs/task-search-filter.md`: Kết quả: 7/7 mục đạt (7 task, mỗi task có Run: và Expected:, 21/21 tiêu chí có truy vấn của spec có lệnh kiểm trong plan).
 - Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): gửi nguyên văn `starter/prompts/plan.txt` trong hội thoại mới. Plan chia 7 task theo thứ tự phụ thuộc: hàm `foldText` (Task 1) trước khi dùng ở `q` (Task 3); kiểm tên tham số (Task 2) trước các bộ lọc mới; test tự động (Task 6) sau khi có đủ bộ lọc; `docs/api.md` và `npm run check` ở cuối (Task 7). Không task nào làm cả tính năng một lần; task lớn nhất là Task 3 (8 lệnh kiểm, cùng một bộ lọc `q`) nên giữ nguyên. Đã soát: số `# pass` ở Task 1 là 6 (chưa có test mới), ở Task 7 là 10 (6 cũ + 4 test của Task 6); plan không có bước commit (AGENTS.md cấm agent commit); hàm phụ không xuất từ `src/routes/tasks.js` để `scripts/check-names.js` không báo lỗi. Không phải sửa gì sau khi đọc. Plan chưa được làm theo: buổi này chỉ làm spec và plan, `src/` và `test/` chưa đổi.
 
+## Sửa sau khi chấm lại (commit riêng, sau commit Plan)
+
+- Spec tiêu chí 4 và 6: dấu cách trong địa chỉ viết `%20`. Gõ dấu cách thật thì `URL` cắt dấu cách ở cuối, nên `q=   ` thành `q=` và tiêu chí 6 trùng tiêu chí 5. Kiểm: `node -e 'console.log(JSON.stringify(new URL("http://x/tasks?q=   ").searchParams.get("q")))'` in `""`; với `q=%20%20%20` thì `node scripts/try-request.js GET "/tasks?q=%20%20%20"` in dòng lệnh `GET /tasks?q=%20%20%20`.
+- Spec thêm tiêu chí 21 (`assignee_id=` → 400 `INVALID_QUERY`) và 22 (`due_to=` → 400 `INVALID_QUERY`): đã chốt ở lượt 13 mà chưa có tiêu chí. Spec còn 25 tiêu chí.
+- Plan: Task 3 dùng hai lệnh `%20` mới; Task 4 thêm lệnh `assignee_id=`, Consumes chỉ nhắc Task 2 (lọc người phụ trách không dùng gì của `q`); Task 5 thêm lệnh `due_to=`.
+
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
