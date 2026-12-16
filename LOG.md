@@ -59,13 +59,13 @@ Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc 
 
 ## 4. Lập plan
 
-- Tên tệp plan: ...
-- `node check.mjs plan <tệp plan>`: ...
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): ...
+- Tên tệp plan: docs/plans/task-search-filter.md
+- `node check.mjs plan todo-api/docs/plans/task-search-filter.md todo-api/docs/specs/task-search-filter.md`: Kết quả: 7/7 mục đạt (7 task, mỗi task có Run: và Expected:, 21/21 tiêu chí có truy vấn của spec có lệnh kiểm trong plan).
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): gửi nguyên văn `starter/prompts/plan.txt` trong hội thoại mới. Plan chia 7 task theo thứ tự phụ thuộc: hàm `foldText` (Task 1) trước khi dùng ở `q` (Task 3); kiểm tên tham số (Task 2) trước các bộ lọc mới; test tự động (Task 6) sau khi có đủ bộ lọc; `docs/api.md` và `npm run check` ở cuối (Task 7). Không task nào làm cả tính năng một lần; task lớn nhất là Task 3 (8 lệnh kiểm, cùng một bộ lọc `q`) nên giữ nguyên. Đã soát: số `# pass` ở Task 1 là 6 (chưa có test mới), ở Task 7 là 10 (6 cũ + 4 test của Task 6); plan không có bước commit (AGENTS.md cấm agent commit); hàm phụ không xuất từ `src/routes/tasks.js` để `scripts/check-names.js` không báo lỗi. Không phải sửa gì sau khi đọc. Plan chưa được làm theo: buổi này chỉ làm spec và plan, `src/` và `test/` chưa đổi.
 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
 |---|---|---|---|
-| Brainstorm | ... | ... | ... |
-| Plan | ... | ... | ... |
+| Brainstorm | 19 (1 lời giao từ brainstorm.txt, 17 câu trả lời, 1 lần nhờ sửa spec) | 0 | Không |
+| Plan | 1 (lời giao từ plan.txt) | 0 | Không |
