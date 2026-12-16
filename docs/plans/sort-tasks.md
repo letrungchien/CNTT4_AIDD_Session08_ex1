@@ -2,7 +2,7 @@
 
 > Plan lập từ spec đã duyệt. Mỗi bước có ô đánh dấu (`- [ ]`); làm xong một task thì dừng để đọc diff, chưa sang task sau.
 
-**Goal:** `GET /tasks` nhận tham số `sort` (`due_date`, `-due_date`, `title`) để app xếp danh sách việc.
+**Goal:** `GET /tasks` nhận tham số `sort` (`due_date`, `-due_date`, `title`, `-title`) để app xếp danh sách việc.
 
 **Architecture:** Thêm `src/utils/sort.js` chứa hai hàm so sánh `compareByDue` (việc chưa có hạn luôn ở cuối) và `compareByTitle` (thứ tự chữ cái tiếng Việt); `handleListTasks` lọc theo `done` như cũ, đọc `sort`, giá trị không hỗ trợ trả 400 `INVALID_QUERY`, rồi xếp bằng `Array.prototype.sort` (ổn định, cùng khóa giữ thứ tự số việc).
 
@@ -64,9 +64,9 @@ Expected: `2,1,4,3,5,6` (so mã ký tự sẽ ra `2,1,3,5,6,4`, sai)
 
 **Interfaces:**
 - Consumes: `compareByDue` (Task 1), `compareByTitle` (Task 2).
-- Produces: `GET /tasks?sort=due_date|-due_date|title` trả việc theo thứ tự của spec; không gửi `sort` thì như cũ.
+- Produces: `GET /tasks?sort=due_date|-due_date|title|-title` trả việc theo thứ tự của spec; không gửi `sort` thì như cũ.
 
-- [ ] **Step 1: Trong `handleListTasks`, sau phần lọc `done`, nếu có `sort` thì xếp: `due_date` gọi `compareByDue(a, b, 1)`, `-due_date` gọi `compareByDue(a, b, -1)`, `title` gọi `compareByTitle`**
+- [ ] **Step 1: Trong `handleListTasks`, sau phần lọc `done`, nếu có `sort` thì xếp: `due_date` gọi `compareByDue(a, b, 1)`, `-due_date` gọi `compareByDue(a, b, -1)`, `title` gọi `compareByTitle`, `-title` gọi `compareByTitle(b, a)`**
 
 Hàm phụ (nếu có) không đưa vào `module.exports` của `src/routes/tasks.js` (`scripts/check-names.js` chỉ cho xuất hàm `handle...`).
 
@@ -80,6 +80,9 @@ Expected: `HTTP 200`, các `"id"` theo thứ tự 6, 3, 5, 2, 1, 4
 
 Run: `node scripts/try-request.js GET "/tasks?sort=title"`
 Expected: `HTTP 200`, các `"id"` theo thứ tự 2, 1, 4, 3, 5, 6
+
+Run: `node scripts/try-request.js GET "/tasks?sort=-title"`
+Expected: `HTTP 200`, các `"id"` theo thứ tự 6, 5, 3, 4, 1, 2
 
 Run: `node scripts/try-request.js GET "/tasks?done=false&sort=due_date"`
 Expected: `HTTP 200`, các `"id"` theo thứ tự 2, 5, 3, 6, 4
@@ -97,9 +100,9 @@ Expected: `HTTP 200`, các `"id"` theo thứ tự 1, 2, 3, 4, 5, 6
 
 **Interfaces:**
 - Consumes: phần đọc `sort` trong `handleListTasks` (Task 3).
-- Produces: `sort` ngoài ba giá trị (kể cả rỗng) trả `sendError(res, 400, 'INVALID_QUERY', ...)`; dòng `GET /tasks` của `docs/api.md` nêu `?sort=due_date`, `-due_date`, `title`.
+- Produces: `sort` ngoài bốn giá trị (kể cả rỗng) hoặc gửi nhiều lần (`query.getAll('sort').length > 1`) trả `sendError(res, 400, 'INVALID_QUERY', ...)`; dòng `GET /tasks` của `docs/api.md` nêu `?sort=due_date`, `-due_date`, `title`, `-title`.
 
-- [ ] **Step 1: Kiểm giá trị `sort` trước khi xếp; sai thì trả 400 `INVALID_QUERY`**
+- [ ] **Step 1: Kiểm giá trị `sort` trước khi xếp; sai hoặc gửi nhiều lần thì trả 400 `INVALID_QUERY`**
 - [ ] **Step 2: Sửa cột "Trả về" của dòng `GET /tasks` trong `docs/api.md`**
 - [ ] **Step 3: Kiểm bằng lệnh**
 
@@ -107,6 +110,9 @@ Run: `node scripts/try-request.js GET "/tasks?sort=priority"`
 Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
 
 Run: `node scripts/try-request.js GET "/tasks?sort="`
+Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
+
+Run: `node scripts/try-request.js GET "/tasks?sort=due_date&sort=title"`
 Expected: `HTTP 400`, `"code": "INVALID_QUERY"`
 
 Run: `node scripts/try-request.js GET "/tasks?done=maybe&sort=due_date"`
