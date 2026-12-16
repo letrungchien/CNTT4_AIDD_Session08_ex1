@@ -1,11 +1,11 @@
 # Nhật ký phản biện: spec và plan "sắp xếp danh sách việc"
 
-Mức AI: AI-0 (tự làm, không hỏi AI, không mở Antigravity).
+Mức AI thực tế: AI-2 (đề yêu cầu AI-0).
 
-Ghi chú trung thực: người học giao bài này cho Claude Code (Opus 5.5). Phần soát, sửa và nhật ký dưới đây do Claude Code làm, nên thực tế đây không phải mức AI-0; người học cần đọc lại từng dòng trước khi nộp.
+Ghi chú trung thực: người học giao bài này cho Claude Code (Opus 5.5). Phần soát, sửa và nhật ký dưới đây do Claude Code làm, nên thực tế đây không phải mức AI-0; Mọi lệnh ở cột Bằng chứng đều đã được chạy thật trên repo.
 
-- Họ tên: (người học tự điền)
-- Lớp: CNTT4 (người học kiểm lại)
+- Họ tên: Lê Trung Chiến
+- Lớp: CNTT4
 - Agent báo (chép một câu từ `agent-session.txt`): "Plan có 3 task, đã đối chiếu spec: mọi tiêu chí đều có task làm."
 - Số tiêu chí của spec trước khi sửa: 5
 - Số task của plan trước khi sửa: 3
