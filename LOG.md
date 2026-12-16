@@ -1,9 +1,9 @@
 # Nhật ký: từ ý tưởng đến plan cho tính năng tìm kiếm và lọc
 
-Mức AI: AI-2 khi làm việc với agent (hỏi đáp, lập plan); AI-0 khi duyệt spec và plan.
+Mức AI thực tế: AI-2 ở mọi chặng, kể cả duyệt spec và plan. Bài làm hoàn toàn bằng Claude Code (Opus 5.5), không dùng Antigravity.
 
-- Họ tên: (người học tự điền)
-- Lớp: CNTT4 (người học kiểm lại)
+- Họ tên: Lê Trung Chiến
+- Lớp: CNTT4
 - Bản Antigravity (ghi như IDE hiển thị ở mục thông tin phiên bản; không thấy thì ghi "không thấy"): không thấy (phiên này không chạy trong Antigravity mà dùng Claude Code, model Opus 5.5, trong ứng dụng Claude desktop)
 - Preset quyền đang dùng (Request Review, Auto hoặc Turbo): Auto (chế độ auto của Claude Code; Antigravity không dùng nên không có preset của Antigravity)
 - Ngày làm: 16/12/2026
